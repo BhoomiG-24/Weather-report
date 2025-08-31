@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Weather Now</title>
+  <style>
+    :root {
+      --bg: #0f1220;
+      --card: #171a2b;
+      --text: #e9ecf1;
+      --muted: #aab3c5;
+      --accent: #7c9cff;
+      --danger: #ff6b6b;
+      --ring: rgba(124, 156, 255, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { height: 100%; }
+
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      background: radial-gradient(1200px 800px at 70% -10%, #1b2039 0%, var(--bg) 40%), var(--bg);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .wrap {
+      width: min(720px, 100%);
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .title {
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      font-size: clamp(20px, 4vw, 28px);
+    }
+
+    .search {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      background: rgba(255,255,255,0.02);
+      padding: 12px;
+      border-radius: 18px;
+      box-shadow: 0 1px 0 rgba(255,255,255,0.06) inset, 0 10px 30px rgba(0,0,0,0.25);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: #0f1324;
+      outline: none;
+      color: var(--text);
+      font-size: 16px;
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 6px var(--ring);
+    }
+
+    button {
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: linear-gradient(180deg, #8aa8ff, #6f8dff);
+      color: #0c1020;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.05s ease, filter 0.2s ease;
+    }
+
+    button:active { transform: translateY(1px) scale(0.99); }
+    button:disabled { filter: grayscale(0.8) brightness(0.7); cursor: not-allowed; }
+
+    .card {
+      margin-top: 18px;
+      background: linear-gradient(180deg, #171a2b, #14182a);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 22px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.35);
+      padding: 22px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .city {
+      font-size: clamp(18px, 3vw, 22px);
+      color: var(--muted);
+    }
